@@ -5,8 +5,7 @@ Repozitář dokumentuje návrh standardu vrstvy Silver pro projekt **Pražská d
 | Údaj | Hodnota |
 |---|---|
 | Verze dokumentace | `0.1` |
-| Stav | Návrh ke schválení guildou Silver |
-| Hlavní větev | `main` |
+| Stav | Návrh ke schválení |
 | Správa standardu | Guilda Silver |
 
 ## Dokumentace

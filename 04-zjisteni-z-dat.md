@@ -10,5 +10,4 @@ Ověřeno čtecími dotazy nad Bronze týmu 09; zdrojové databáze dotčeny neb
 | Data narození | 2 019 osob narozených 1900–1929, z toho 1 082 narozených do roku 1915 včetně |
 | Čas ve Fabric SQL | Místní čas Prahy, ověřeno na časech kontrol: vrchol v 17 h v létě i v zimě, ranní vrchol 8 h v létě a 7–8 h v zimě. Stejný předpoklad platí pro ostatní sloupce `datetime2` |
 | Volný text podnětů | 0 e-mailů, 0 telefonů, 0 příjmení v 809 textech |
-| Silver týmu 09 | Počty řádků shodné s Bronze, `_dq_issues` prázdné, čas bez převodu do UTC, osobní údaje nepseudonymizovány |
-| Azure SQL | Tabulky nejsou v Bronze; časová zóna a sloupce `APP_USER` se ověří po načtení (B9) |
+

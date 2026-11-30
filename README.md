@@ -15,7 +15,7 @@ Repozitář dokumentuje návrh standardu vrstvy Silver pro projekt **Pražská d
 | [01-definice-standardu.md](01-definice-standardu.md) | Datový model a pravidla Silver pro pojmenování, typy a časy, deduplikaci, kvalitu dat, historizaci a pseudonymizaci. |
 | [02-srovnani-modelu.md](02-srovnani-modelu.md) | Srovnání 3NF, Data Vaultu a Kimballova modelu a zdůvodnění volby 3NF. |
 | [03-pozadavky-na-bronze.md](03-pozadavky-na-bronze.md) | Požadavky na vstupy z Bronze, včetně metadat o původu, způsobu načítání a uchování změn. |
-| [04-zjisteni-z-dat.md](04-zjisteni-z-dat.md) | Výsledky ověření dat v Bronze týmu 09 a jejich dopad na rozhodnutí ve standardu. |
+| [04-zjisteni-z-dat.md](04-zjisteni-z-dat.md) | Výsledky pár výsledků z analýzy dat |
 
 ## Výstupy analýzy
 

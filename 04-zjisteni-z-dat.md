@@ -1,20 +1,4 @@
-# Zjištění z dat
-
-> Odkazy 1–9 vedou na [definici standardu](01-definice-standardu.md).
-
-## Zjištění k návrhům týmů
-
-| Návrh | Tvrzení | Zjištění v Bronze | Řešení |
-| --- | --- | --- | --- |
-| T10 | Bronze má `_source`, `_ingested_at`, `_run_id` | Jen `_loaded_at` | Povinné technické sloupce (2); u Fabric SQL se odvodí z `_loaded_at` |
-| T11 | Platba a pohledávka 1:N, záložní párování přes `VARIABLE_SYMBOL` | Max. jedna platba na pohledávku; `VARIABLE_SYMBOL` vyplněn u 976 z 4 582, s `RECEIVABLE_ID` se neshoduje nikdy | Vazba přes `receivable_sk`; `VARIABLE_SYMBOL` se nepoužívá |
-| T12 | V CESTUJICI jsou duplicitní osoby | `PERSON_SK` i `PERSON_CRM_ID` unikátní (61 964); 3 dvojice se shodným jménem a datem narození jsou různé osoby | Klíč osoby je `person_sk` |
-| T13 | `passenger_key` z jména a data narození | 3 kolize z 61 964 osob | `passenger_key` se odvozuje z `person_sk`; jméno a datum narození se používají jen v párování (7) |
-| T13 | Chybí složení data a času a převod `datetime2` | `INSPECTION_TIME` je v Bronze text bez data, v Silver týmu 09 `datetime2` s datem 1970-01-01; `PAYMENT_TIMESTAMP` v Silver týmu 09 není převeden | Pravidla 3 |
-| T13 | Seznam osobních tabulek | `PODNET_CESTUJICIHO` má jméno, příjmení a e-mail u všech 809 řádků | Zahrnuto v 7 |
-| T13 | Zobecnění adresy ztratí cizince | `PERSON_REGISTRATION` je země adresy osoby | Zachovává se jako `registration_country` |
-
-## Ověřená fakta o datech
+# Fakta o datech
 
 Ověřeno čtecími dotazy nad Bronze týmu 09; zdrojové databáze dotčeny nebyly.
 

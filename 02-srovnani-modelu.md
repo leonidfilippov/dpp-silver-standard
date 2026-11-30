@@ -1,11 +1,5 @@
-# Srovnání modelů
-
-> Odkazy B1–B9 vedou na [definici standardu](01-definice-standardu.md).
-
 | Model | Výhody | Nevýhody | Závěr |
-| --- | --- | --- | --- |
-| **Inmon / 3NF** (T10) | Žádná redundance, entity odpovídají byznysu DPP, explicitní vazby, nízká spotřeba kapacity (CU) | Více JOINů, náročnější úvodní návrh, závislost na nezdokumentované vazbě cestující – uživatel aplikace | **Zvolen.** Vazby ve Fabric SQL jsou čisté, stačí cizí klíče; nejistou vazbu cestující – uživatel aplikace řeší mapovací tabulka (B7). Activity Schema z návrhu T10 se nepoužívá. |
-| **Data Vault 2.0** (T11) | Audit, integrace více zdrojů, odolnost vůči novým zdrojům | 10+ tabulek v dotazu, Business Vault s PIT a Bridge tabulkami, ruční loader, vyšší spotřeba CU, riziko nedokončení do 11. 1. | Nepoužit. Hash klíče Data Vaultu se nepoužívají; metadata původu a mapovací tabulky jsou převzaty jako obecná pravidla (B1, B2, B4). |
-| **Kimball** (T12) | Nejčitelnější dotazy, konformní dimenze | Celý model je Gold (mimo zadání), náklady na náhradní klíče do milionových faktů, limit kapacity 5 % | Nepoužit, fakta a dimenze patří do Gold. Číselníky, deduplikace při shodě klíče a převod okamžiků na UTC jsou převzaty jako obecná pravidla (B3, B4). |
-
-Společná pravidla T13 (pojmenování, typy, časy, duplicity, DQ, historizace, pseudonymizace) nejsou model; platí pro jakýkoli model a tvoří základ standardu. Mezery v nich viz [zjištění z dat](04-zjisteni-z-dat.md).
+|---|---|---|---|
+| **3NF (Inmon, T10)** | Tabulky odpovídají entitám DPP, jako jsou kontroly, pohledávky a platby. Každá entita má jasné klíče a vazby. Model zachovává detail zdrojových záznamů. | Analytické dotazy mohou vyžadovat více spojení. Při spojení plateb a kroků vymáhání je potřeba ohlídat, aby se částky nezapočítaly vícekrát. | **Zvolený model pro Silver.** Odpovídá požadavku na vyčištěná, propojená a historizovaná data a navazuje na strukturu Fabric SQL. |
+| **Data Vault 2.0 (T11)** | Dobře zachycuje historii, původ záznamů a vazby mezi více zdroji. Nové zdroje lze přidávat bez rozsáhlých změn stávajících tabulek. | Huby, linky a satelity zvyšují počet tabulek i pracnost implementace. Pro čitelné analytické dotazy by byly potřeba další pomocné struktury. | Pro rozsah projektu by přinesl více práce při implementaci i dotazování. |
+| **Kimball (T12)** | Fakta a sdílené dimenze usnadňují agregace a dotazy pro reporting. SCD2 umožňuje sledovat změny dimenzí v čase. | Návrh faktů a dimenzí přidává transformační práci. Jednoduché dotazy často předpokládají předpočítanou logiku, například určení stavu jízdenky v čase kontroly. | Vhodný pro reportingovou vrstvu Gold, která je mimo rozsah projektu. |

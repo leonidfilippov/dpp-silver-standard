@@ -1,7 +1,5 @@
 # Požadavky na vrstvu Bronze
 
-> Odkazy B1–B9 vedou na [definici standardu](01-definice-standardu.md).
-
 „Existující” = požadavek je v zadání, „Odvozený” = vychází z pravidel [standardu Silver](01-definice-standardu.md).
 
 | Požadavek | Zdroj dat | Zdůvodnění | Stav |

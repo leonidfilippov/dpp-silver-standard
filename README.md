@@ -36,9 +36,9 @@ V adresáři [Podklady a materialy](Podklady%20a%20materialy) je zadání projek
 
 ### Milnik3 – návrhy pro Silver I
 
-- [Squad 1 – přepravní kontroly a pohledávky](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/squad1_kontroly_pohledavky_FINAL.md)
-- [Squad 2 – mobilní aplikace a prodej jízdenek](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/squad%202%20-%20mobiln%C3%AD%20aplikace%20a%20prodej%20j%C3%ADzdenek_V1.md)
-- [Squad 3 – doprava, prostorové a časové souvislosti](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/squad3_doprava_FINAL%20.md)
-- [Squad 4 – business definice](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/squad4business_definice_V1.md)
+- [Squad 1 – přepravní kontroly a pohledávky](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/DB%20-%20P%C5%99epravn%C3%AD%20kontroly%2C%20pohled%C3%A1vky%20a%20kvalita%20dat.md)
+- [Squad 2 – mobilní aplikace a prodej jízdenek](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/DB%20-%20mobiln%C3%AD%20aplikace%20a%20prodej%20j%C3%ADzdenek_V1.md)
+- [Squad 3 – doprava, prostorové a časové souvislosti](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/DB%20-%20Doprava%2C%20prostorov%C3%A9%20a%20%C4%8Dasov%C3%A9%20souvislosti.md)
+- [Squad 4 – business definice](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/Business_definice.md)
 - [AI review a podklady pro prezentaci](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/Silver%20I%20kontrola%20v%C3%BDstup%C5%AF%20squad%C5%AF%20a%20podklady%20pro%20prezentaci.pdf)
 - [Odpovědi pro Git a Governance](V%C3%BDstupy%20anal%C3%BDzy/Milnik3/odpovedi%20skupine%20GIT.md)

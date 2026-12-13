@@ -4,24 +4,27 @@ Repozitář Silver guildy pro projekt **Pražská doprava v MS Fabric** v předm
 
 | Údaj | Hodnota |
 |---|---|
-| Verze standardu | `0.1` · návrh ke schválení |
-| Aktuální fáze | Milník 4 · Silver I |
+| Verze standardu | `2.0` · návrh k revizi před zveřejněním |
+| Aktuální fáze | Milník 5 · Silver II |
 
-## Aktuální stav k 7. 12. 2026
+## Aktuální stav k 13. 12. 2026
 
-- **Silver I.** Na hlavní větvi je návrh 15 business otázek se zdroji, tři doménové návrhy modelů a devět pracovních business definic. Kontroly modelů a definic jsou v GitHubu uzavřené. Výstupy jsou v [Milnik3](V%C3%BDstupy%20anal%C3%BDzy/Milnik3). [Kontrola modelů #12](https://github.com/leonidfilippov/dpp-silver-standard/issues/12) · [Kontrola definic #2](https://github.com/leonidfilippov/dpp-silver-standard/issues/2)
-- **8. 12. – prezentace Silver I.** K vyjasnění zůstávají časová zóna Azure SQL, konečný stav vymáhání, platnost stornované nebo vrácené jízdenky v čase kontroly a rozsah Golemia včetně otázky 9. [Prezentace #6](https://github.com/leonidfilippov/dpp-silver-standard/issues/6) · [Otevřené body a podklady](V%C3%BDstupy%20anal%C3%BDzy/Milnik3)
-- **14. 12. – Silver II.** Guilda sjednotí model a definice, sestaví Silver Table Catalog s pravidly datové kvality, sladí vstupy s Bronze a připraví standard V2. **21. 12. – Silver III.** Squady implementují Silver pro vybranou business oblast. [Harmonogram](harmonogram.md) · [GitHub Issues](https://github.com/leonidfilippov/dpp-silver-standard/issues)
+- **14. 12. · Silver II.** Návrh Silver V2 propojuje sjednocený 3NF model, katalog s kontrolami DQ, business definice, pokrytí 15 otázek a požadavky na Bronze. [Standard V2](01-definice-standardu.md) · [Issue #5](https://github.com/leonidfilippov/dpp-silver-standard/issues/5)
+- **K potvrzení.** Časová zóna Azure SQL, konečný stav vymáhání a časová účinnost storna nebo vratky. Aktuální Silver model nemá závislost na Golemiu a otázku 9 vede mimo svůj rozsah. [Přehled otevřených rozhodnutí](01-definice-standardu.md#8-ověření-a-otevřená-rozhodnutí)
+- **21. 12. · Silver III.** Squady implementují Silver pro vybranou business oblast. [Harmonogram](harmonogram.md)
 
 ## Dokumentace
 
 | Soubor | Obsah |
 |---|---|
-| [Standard Silver v0.1](01-definice-standardu.md) | Pravidla pro názvy, datové typy, deduplikaci, kvalitu dat, historii a pseudonymizaci. |
+| [Standard Silver V2](01-definice-standardu.md) | Návrh pravidel pro názvy, datové typy, klíče, deduplikaci, kvalitu, historizaci a pseudonymizaci. |
+| [Jednotný datový model Silver](06-datovy-model-silver.md) | Relační model, Silver Table Catalog, business definice a pokrytí otázek. |
 | [Požadavky na Bronze](03-pozadavky-na-bronze.md) | Vstupy pro Silver, metadata a uchování změn. |
 | [Business otázky DPP](05-business-otazky-final.md) | Návrh otázek, zdroje, priority core/optional a požadavky na ingest. |
 | [Otevřené body k definicím](Otev%C5%99en%C3%A9%20body%20z%20v%C3%BDstup%C5%AF%20-%20miln%C3%ADk3.md) | Připomínky k výpočtům a rozhodnutí potřebná pro Silver V2. |
 | [Harmonogram](harmonogram.md) | Projektové milníky a termíny guildy a squadů. |
+
+[Verze 0.1](https://github.com/leonidfilippov/dpp-silver-standard/blob/24ad16982fcaade2e1defe5802d5ff68f408caee/01-definice-standardu.md) je archivní návrh před V2. Platnost V2 navazuje na schválení a zveřejnění.
 
 ## Projektové podklady
 

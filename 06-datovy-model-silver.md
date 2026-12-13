@@ -242,18 +242,18 @@ erDiagram
 
 - **Linka.** Společný klíč tvoří normalizované číslo linky a druh dopravy. Číselné linky se sjednotí odstraněním úvodních nul. Chybějící druh lze doplnit z reference pouze při jednoznačné shodě. Překlad na GTFS používá číslo linky a druh dopravy. `route_id` zůstává identifikátorem GTFS. Linka 119 byla v profilovaném snímku bez shody v GTFS.
 - **Zastávka.** Kontroly vstupují do mapy přes `STATION_STOP_NAME`, prodeje a podněty přes interní `STOP_ID`. Pro kód lze použít název `STOP_REPORTED` z podnětu se stavem `EXACT_MATCH`. Výstupem je `node_id` uzlu PID. Více shod může rozlišit doložený kontext obce nebo linky. Profilace doložila název pro 109 ze 130 kódů, přiřazení uzlu čeká na ověření. Prodeje bez lokace mají vlastní skupinu pro výsledky na úrovni sítě.
-- **Historizace.** GTFS a profil účtu používají nepřekrývající se intervaly `[_valid_from, _valid_to)`. Časová vazba spojí klíč entity s jedinou verzí, pro niž začátek ≤ čas události < konec. Mapování GTFS vychází ze stejného snímku jako cílové entity. Druhý úplný snímek umožní uzavřít zaniklé verze i vazby a ověřit stabilitu klíčů. Pro události před prvním snímkem se případné přiřazení první verze označí jako aproximace. Změny profilu účtu jsou doložené od pozorování ve snímku. Seznam PID je jeden doložený snímek. Historie Fabric SQL vychází z datovaných událostí a stavů k datu snímku.
+- **Historizace.** GTFS a profil účtu používají nepřekrývající se intervaly `[_valid_from, _valid_to)`. Časová vazba spojí klíč entity s jedinou verzí, která začala nejpozději při události a končí až po ní nebo je stále otevřená (`_valid_to IS NULL`). Mapování GTFS vychází ze stejného snímku jako cílové entity. Druhý úplný snímek umožní uzavřít zaniklé verze i vazby a ověřit stabilitu klíčů. Pro události před prvním snímkem se případné přiřazení první verze označí jako aproximace. Změny profilu účtu jsou doložené od pozorování ve snímku. Seznam PID je jeden doložený snímek. Historie Fabric SQL vychází z datovaných událostí a stavů k datu snímku.
 - **Časy.** Okamžiky se srovnávají v UTC, lhůty a denní souhrny podle pražského kalendáře. Původní čas zůstává dohledatelný. Při neověřené zóně Azure SQL se hodinové a mezisystémové výsledky označí jako neověřené. Počasí se připojí přes UTC hodinu a určený měřicí bod. Svátky přes místní datum.
 
 ## 3. Silver Table Catalog
 
-**Zdroj pojmenování.** Pro návrh V2 používáme názvy v `snake_case`, schéma `silver` pro datové tabulky, `meta` pro technické tabulky a tvar `silver.quarantine_<tabulka>` pro karanténu. U tabulek převzatých ze zdroje zachováváme název entity malými písmeny. Číselníky mají prefix `ref_`, mapovací tabulky tvar `map_<zdroj>_to_<cíl>` a tabulky SCD2 příponu `_hist`. [Konvence pojmenování Git guildy](https://github.com/MrLogEN/4it433-git-guild/blob/main/standards/pojmenovani_tabulek.md#tabulky) · [Návrh standardu Silver v0.1, § 2](01-definice-standardu.md#2-pojmenování)
+**Zdroj pojmenování.** Pro návrh V2 používáme názvy v `snake_case`, schéma `silver` pro datové tabulky, `meta` pro technické tabulky a tvar `silver.quarantine_<tabulka>` pro karanténu. U tabulek převzatých ze zdroje zachováváme název entity malými písmeny. Číselníky mají prefix `ref_`, mapovací tabulky tvar `map_<zdroj>_to_<cíl>` a tabulky SCD2 příponu `_hist`. [Konvence pojmenování Git guildy](https://github.com/MrLogEN/4it433-git-guild/blob/main/standards/pojmenovani_tabulek.md#tabulky) · [Návrh standardu Silver V2, § 2](01-definice-standardu.md#2-pojmenování)
 
 **Jak číst sloupec Rozsah**
 
 - **C (core)** — tabulka potřebná pro některou ze základních otázek 1, 5, 6, 8 a 11 nebo pro společné kontroly kvality dat.
 - **O (optional)** — tabulka pro volitelnou otázku nebo doplňující pohled na základní data.
-- **H (SCD2)** — doplňkový příznak k **C** nebo **O**. Při změně se předchozí verze uzavře a nová verze dostane vlastní interval platnosti.
+- **H (SCD2)** — doplňkový příznak k **C** nebo **O**. Verze má interval `[_valid_from, _valid_to)`. Při změně se uzavře předchozí verze a vznikne nová s `_valid_to IS NULL`. [Pravidla historizace V2](01-definice-standardu.md#6-historizace)
 
 Například `silver.prepravni_kontrola` má **C**, `silver.gtfs_route_hist` má **C, H** a `silver.app_user_hist` má **O, H**.
 
@@ -292,7 +292,7 @@ Například `silver.prepravni_kontrola` má **C**, `silver.gtfs_route_hist` má 
 | `silver.podnet_cestujiciho` | Podnět cestujícího včetně tématu a vyřízení. | Podnět · submission_sk, business ID submission_id | PODNET_CESTUJICIHO | Vazba na linku, uzel a téma. Rozlišit čas incidentu, podání a vyřízení. | O |
 | `silver.pohledavka` | Předepsaná přirážka a stav dluhu. | Pohledávka · receivable_sk, business ID receivable_id | POHLEDAVKA | Vazba na kontrolu. Ověřit splatnost a zůstatek s ohledem na rozhodnuté reklamace. | C |
 | `silver.prepravni_kontrola` | Případ přepravní kontroly. | Případ · inspection_case_sk, business ID case_id | PREPRAVNI_KONTROLA | Vazba na cestujícího, revizora, linku a mapu uzlu. Ověřit složení data a času. | C |
-| `silver.quarantine_<tabulka>` | Šablona karantény pro konkrétní cílovou tabulku Silver. | Vyřazený řádek a jeho verze × běh | Vyřazené vstupní záznamy | Zachovat odkaz na zdroj a důvody vyřazení pro opakované zpracování. | C |
+| `silver.quarantine_<tabulka>` | Vyřazené řádky jedné cílové tabulky ve schématu `silver`. Příklad `silver.quarantine_platba` pro `silver.platba`. | Vyřazený řádek a jeho verze × běh | Vyřazené vstupní záznamy | Zachovat odkaz na zdroj a důvody pro opakované zpracování. Přístup omezit po tabulkách podle [standardu V2, § 5](01-definice-standardu.md#5-kvalita-dat-a-karanténa). | C |
 | `silver.ref_app_event_type` | Číselník typů událostí aplikace. | Hodnota · code | APP_EVENT | Rozlišit nákup, aktivaci a ostatní události. | C |
 | `silver.ref_campaign_target` | Číselník cílových skupin kampaní. | Hodnota · code | APP_CAMPAIGN | Sjednotit význam cílení kampaně. | O |
 | `silver.ref_campaign_type` | Číselník druhů kampaní a oznámení. | Hodnota · code | APP_CAMPAIGN | Rozlišit kampaně s odesíláním a ostatní. | O |

@@ -19,6 +19,7 @@ Repozitář Silver guildy pro projekt **Pražská doprava v MS Fabric** v předm
 |---|---|
 | [Standard Silver V2](01-definice-standardu.md) | Návrh pravidel pro názvy, datové typy, klíče, deduplikaci, kvalitu, historizaci a pseudonymizaci. |
 | [Jednotný datový model Silver](06-datovy-model-silver.md) | Relační model, Silver Table Catalog, business definice a pokrytí otázek. |
+| [Pravidla datové kvality](07-dq-pravidla.md) | Registr pravidel DQ pro `meta.dq_rule`: kód, podmínka, závažnost, reakce a doména po tabulkách. |
 | [Požadavky na Bronze](03-pozadavky-na-bronze.md) | Vstupy pro Silver, metadata a uchování změn. |
 | [Business otázky DPP](05-business-otazky-final.md) | Návrh otázek, zdroje, priority core/optional a požadavky na ingest. |
 | [Otevřené body k definicím](Otev%C5%99en%C3%A9%20body%20z%20v%C3%BDstup%C5%AF%20-%20miln%C3%ADk3.md) | Připomínky k výpočtům a rozhodnutí potřebná pro Silver V2. |

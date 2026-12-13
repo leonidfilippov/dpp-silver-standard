@@ -107,7 +107,7 @@ Ke každé otázce DPP je kromě původního znění **rozšíření guildy Silv
 **Proč:** Index, který sedí s ČSÚ, může DPP sledovat průběžně z vlastních dat. Nemusí čekat na statistiku.
 
 - **Tabulky:** [A] TICKET_SALE · [F] PREPRAVNI_KONTROLA, CESTUJICI · [H] Nager.Date · [C] ČSÚ
-- **Bronze:** Nager.Date pro rok 2026 jednou; ČSÚ měsíční údaje za Prahu jednorázově.
+- **Bronze:** Nager.Date pro roky 2026 a 2027 jedním během; ČSÚ měsíční údaje za Prahu jednorázově.
 - **Pozor:** zemi osoby určuje sloupec `PERSON_REGISTRATION` *(k ověření)*.
 
 ### Otázka 5 – Křivka úhrady a mezní výnos vymáhání · `core`
@@ -262,10 +262,10 @@ U každé vady zjistíme, kolik je případů, kolik korun se jich týká a ve k
 | Azure SQL | TICKET_SALE | 1, 3, 4, 10, 11, 12, 14, 15 | 2× za kurz; velké tabulky jen v přiděleném termínu, lze po částech |
 | Azure SQL | APP_USER, APP_SESSION, APP_EVENT, APP_CAMPAIGN, APP_STORE_REVIEW | 11, 12, 13, 14, 15 | 2× za kurz |
 | GTFS | agency, routes, route_sub_agencies, stops | 1, 2, 7, 16 | statický soubor; počet stažení podle standardu Bronze, každé s datem stažení |
-| PID seznam zastávek | uzly, pásma, souřadnice, linky | 2, 7 | jednorázově |
+| PID seznam zastávek | uzly, pásma, souřadnice, linky | 2, 7 | 2× s `_snapshot_date` podle standardu Bronze v2; Silver používá nejnovější snímek |
 | opendata.praha.eu | hranice MČ (GeoJSON) | 2 | jednorázově |
 | Open-Meteo | hodinové počasí, historický archiv 1. 1. – 1. 8. 2026 | 3 | jednorázově, v UTC |
-| Nager.Date | svátky 2026 | 4 | jednorázově |
+| Nager.Date | svátky 2026 a 2027 | 4 | jednorázově, oba roky jedním během |
 | ČSÚ | návštěvnost ubytování (Praha, měsíčně) | 4 | jednorázově |
 
 **Společné požadavky na Bronze:**

@@ -6,7 +6,7 @@
 
 ## Výstupy analýzy
 
-- [T10 – 3NF (Inmon)](V%C3%BDstupy%20anal%C3%BDzy/Silver_T10_3NF_tym4_v3.pdf)
-- [T11 – Data Vault 2.0](V%C3%BDstupy%20anal%C3%BDzy/Silver_T11_DataVault.pdf)
-- [T12 – Kimball](V%C3%BDstupy%20anal%C3%BDzy/T12_Kimball_Silver.pdf)
-- [T13 – Návrh pravidel Silver](V%C3%BDstupy%20anal%C3%BDzy/N%C3%A1vrh%20pravidel%20Silver%20%E2%80%93%20t%C3%BDm%20T13.pdf)
+- [T10 – 3NF (Inmon)](Silver_T10_3NF_tym4_v3.pdf)
+- [T11 – Data Vault 2.0](Silver_T11_DataVault.pdf)
+- [T12 – Kimball](T12_Kimball_Silver.pdf)
+- [T13 – Návrh pravidel Silver](N%C3%A1vrh%20pravidel%20Silver%20%E2%80%93%20t%C3%BDm%20T13.pdf)

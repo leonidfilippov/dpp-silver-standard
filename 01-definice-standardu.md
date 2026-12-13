@@ -216,7 +216,7 @@ Kontrola DQ musí pro každou identitu ověřit, že se intervaly nepřekrývaj�
 | Fabric SQL | Historie se rekonstruuje z datovaných událostí jednorázového vstupu Bronze. Příklady jsou vystavení pohledávky, platba, krok vymáhání a rozhodnutí o reklamaci. Údaj bez data změny se vykazuje jako stav k datu snímku. |
 | Revizoři | Převzít zdrojové období platnosti oprávnění a porovnávat s ním místní datum kontroly. |
 | GTFS | Porovnat hash obsahu linek, zastávek, dopravců a vazeb linka–dopravce mezi dvěma snímky. Zaniklou entitu nebo vazbu lze uzavřít pouze na základě úplného novějšího snímku. Vazby se vyhodnocují vůči stejnému snímku jako cílové entity. Přiřazení první dostupné verze k dřívější události se označí jako aproximace. |
-| Seznam zastávek PID | Použít jeden doložený snímek ke konkrétnímu datu. Uzel a nástupiště mají vlastní zrno. |
+| Seznam zastávek PID | Bronze ukládá dva snímky s `_snapshot_date` ([Bronze v2](https://github.com/MrLogEN/4it433-git-guild/blob/main/standards/bronze.md)). Silver II používá nejnovější úplný snímek, protože historii seznamu PID žádná z otázek nepotřebuje. Druhý snímek zůstává v Bronze pro případné pozdější SCD2. Uzel a nástupiště mají vlastní zrno. |
 | `APP_USER` | Dvě plné dávky umožňují odvodit verze profilu od okamžiku pozorované změny. Pokrytí historického profilu závisí na úplnosti obou dávek. |
 | `TICKET_SALE` a `APP_EVENT` | Prodej má pozorování po dávkách. Událost aplikace má vlastní doložený čas. Mezistav mezi dávkami se vykazuje pouze, pokud jej dokládá událost. |
 
